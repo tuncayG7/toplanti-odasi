@@ -1,0 +1,52 @@
+# Her push ve pull request'te: tür denetimi, testler (gerçek PostgreSQL 16, ICU'lu), derleme, Docker imajı, betik denetimi.
+# NOT: Bu iş akışı GitHub'da henüz çalıştırılmadı (geliştirme ortamında yoktu); ilk çalıştırmada düzeltme gerekebilir.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-bookworm       # ICU'lu resmi imaj (migration 003 gerektirir); alpine kullanmayın
+        env:
+          POSTGRES_USER: rooms            # POSTGRES_USER süper kullanıcıdır: testler veritabanı ve btree_gist oluşturur
+          POSTGRES_PASSWORD: rooms_dev
+          POSTGRES_DB: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U rooms"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      TEST_DATABASE_URL: postgres://rooms:rooms_dev@127.0.0.1:5432/rooms_test
+      TEST_ADMIN_URL: postgres://rooms:rooms_dev@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker imajı derlenir
+        run: docker build -t toplanti-odasi:ci .
+
+  shellcheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Betik denetimi
+        run: cd scripts && shellcheck -x -s bash *.sh

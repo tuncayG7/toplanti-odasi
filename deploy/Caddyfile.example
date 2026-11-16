@@ -1,0 +1,17 @@
+# Caddy (en kolay yol: TLS sertifikasını kendisi alır/yeniler).
+# Alan adı herkese açık DNS'te ve 80/443 internetten erişilebilirse Let's Encrypt kullanılır.
+# Yalnızca iç ağdaysanız: alan adının önüne "https://" yazıp `tls internal` ekleyin (Caddy'nin iç CA'sı; kök sertifikayı cihazlara güvenilir yapmanız gerekir).
+#
+# .env: TRUST_PROXY=1 (arada tek vekil: Caddy). Caddy, gelen X-Forwarded-For'u varsayılan olarak GÜVENMEZ ve istemcinin gerçek IP'siyle değiştirir;
+# uygulama zaten yalnızca en sağdaki (vekilin yazdığı) adrese güvendiği için sahte başlık işe yaramaz.
+
+rezervasyon.ornek.com {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	reverse_proxy 127.0.0.1:3000
+}

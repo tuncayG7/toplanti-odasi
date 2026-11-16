@@ -1,0 +1,259 @@
+/* ---- Oda kapısı ekranı: uzaktan okunabilir, tam ekran, kendi renk şeması -------------------------------- */
+.panel-root {
+  --p-bg: #0a6670; /* beyaz yazı ile ≥ 4.5:1 */
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3.4vmin, 44px);
+  gap: clamp(12px, 2.4vmin, 32px);
+  color: #fff;
+  background: linear-gradient(155deg, var(--p-bg), color-mix(in oklab, var(--p-bg) 72%, #000));
+  font-family: var(--font-ui);
+  overflow: hidden;
+  cursor: none;
+  user-select: none;
+}
+.p-free {
+  --p-bg: #0a6670;
+}
+.p-busy {
+  --p-bg: #c4381b;
+}
+.p-closed {
+  --p-bg: #8d5a10;
+}
+.p-neutral {
+  --p-bg: #1b2a63;
+}
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.panel-org {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(16px, 2.4vmin, 28px);
+  opacity: 0.95;
+}
+.panel-clock {
+  text-align: right;
+  line-height: 1.05;
+}
+.panel-clock time {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(32px, 6.4vmin, 84px);
+  font-variant-numeric: tabular-nums;
+}
+.panel-clock small {
+  display: block;
+  font-size: clamp(13px, 2vmin, 24px);
+  opacity: 0.92;
+  margin-top: 4px;
+}
+.panel-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(16px, 3.4vmin, 48px);
+}
+@media (orientation: portrait) {
+  .panel-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+.panel-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.panel-room {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(30px, 7.4vmin, 96px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.panel-meta {
+  margin-top: 1.2vmin;
+  font-size: clamp(15px, 2.6vmin, 32px);
+  opacity: 0.92;
+}
+.panel-status {
+  margin-top: 2.6vmin;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(64px, 21vmin, 280px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.panel-current {
+  margin-top: 2vmin;
+}
+.panel-title {
+  font-weight: 650;
+  font-size: clamp(22px, 4.4vmin, 56px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.panel-time {
+  margin-top: 0.6vmin;
+  font-size: clamp(18px, 3.2vmin, 40px);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.95;
+}
+.panel-bar {
+  margin-top: 1.8vmin;
+  height: clamp(8px, 1.3vmin, 16px);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+  max-width: 90%;
+}
+.panel-bar span {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border-radius: 99px;
+  transition: width 1s linear;
+}
+.panel-sub {
+  margin-top: 1.8vmin;
+  font-size: clamp(18px, 3.4vmin, 44px);
+  font-weight: 560;
+}
+.panel-agenda {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.6vmin, 36px);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.panel-agenda h2 {
+  font-size: clamp(16px, 2.6vmin, 30px);
+  margin-bottom: 1.6vmin;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.panel-agenda ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vmin, 14px);
+}
+.panel-agenda li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.6vmin;
+  align-items: baseline;
+  padding: clamp(8px, 1.4vmin, 16px) clamp(10px, 1.8vmin, 20px);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.16);
+  font-size: clamp(15px, 2.5vmin, 30px);
+}
+.panel-agenda li.now {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a1a1a;
+}
+.panel-agenda .when {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.panel-agenda .when small {
+  font-weight: 500;
+  opacity: 0.8;
+  font-size: 0.82em;
+}
+.panel-agenda .what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.panel-empty {
+  font-size: clamp(15px, 2.4vmin, 28px);
+  opacity: 0.9;
+}
+.panel-foot {
+  display: flex;
+  justify-content: flex-end;
+  font-size: clamp(12px, 1.8vmin, 20px);
+  min-height: 1.6em;
+}
+.panel-ok {
+  opacity: 0.8;
+}
+.panel-offline {
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: #fff;
+  color: #5a2a00;
+  font-weight: 700;
+}
+.panel-center {
+  margin: auto;
+  max-width: 720px;
+  text-align: center;
+  font-size: clamp(20px, 3vmin, 34px);
+}
+.pairing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  cursor: auto;
+  user-select: text;
+}
+.pairing h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vmin, 54px);
+}
+.pairing p {
+  font-size: clamp(16px, 2.4vmin, 24px);
+  opacity: 0.92;
+}
+.pairing form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(560px, 100%);
+  text-align: left;
+  font-size: 16px;
+}
+.pairing input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  color: #111;
+  background: #fff;
+  font-size: 16px;
+}
+.pairing button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  background: #fff;
+  color: #1b2a63;
+  cursor: pointer;
+}
+.pairing button:disabled {
+  opacity: 0.5;
+}

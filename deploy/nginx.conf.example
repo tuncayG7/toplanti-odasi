@@ -1,0 +1,30 @@
+# nginx (TLS sertifikasını certbot vb. ile siz yönetirsiniz).
+# .env: TRUST_PROXY=1 (arada tek vekil: nginx). Uygulama yalnızca en sağdaki adrese güvenir; bu yüzden hem $remote_addr (ezme, önerilen)
+# hem $proxy_add_x_forwarded_for (ekleme) güvenlidir. Yine de $remote_addr daha sadedir.
+
+server {
+    listen 80;
+    server_name rezervasyon.ornek.com;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name rezervasyon.ornek.com;
+
+    ssl_certificate     /etc/letsencrypt/live/rezervasyon.ornek.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/rezervasyon.ornek.com/privkey.pem;
+
+    # HTTPS çalıştığını doğruladıktan sonra açın (geri alması zordur).
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    server_tokens off;
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;              # uygulama Origin kontrolünü bu başlıkla yapar
+        proxy_set_header X-Forwarded-For   $remote_addr;       # EZ, EKLEME
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
+}

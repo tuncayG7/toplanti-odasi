@@ -1,0 +1,19 @@
+# İmaj bağlamına girmemesi gerekenler (gizli bilgi, bağımlılıklar, derleme çıktısı, yedekler)
+.env
+.env.*
+!.env.example
+!.env.production.example
+**/node_modules
+**/dist
+**/coverage
+*.log
+backups
+docs/screenshots
+e2e
+.git
+.gitignore
+*.zip
+HANDOFF.md
+.github
+CONTRIBUTING.md
+.gitattributes

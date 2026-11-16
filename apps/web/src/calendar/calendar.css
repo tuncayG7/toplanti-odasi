@@ -1,0 +1,288 @@
+/* ---- takvim araç çubuğu ---------------------------------------------------------------------------- */
+.cal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cal-nav input[type='date'] {
+  width: auto;
+  min-height: 36px;
+}
+.cal-spacer {
+  flex: 1;
+}
+.cal-bar select {
+  width: auto;
+  min-width: 150px;
+  min-height: 36px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 2px 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  vertical-align: -3px;
+  margin-right: 6px;
+}
+.lg-mine {
+  background: var(--cobalt-soft);
+  border-left: 3px solid var(--cobalt);
+}
+.lg-other {
+  background: var(--surface-3);
+  border-left: 3px solid var(--ink-3);
+}
+.lg-hidden {
+  background: repeating-linear-gradient(135deg, var(--surface-3) 0 4px, var(--surface-2) 4px 8px);
+  border-left: 3px solid var(--ink-3);
+}
+.lg-closed {
+  background: repeating-linear-gradient(135deg, var(--amber-soft) 0 4px, transparent 4px 8px);
+  border-left: 3px solid var(--amber);
+}
+.lg-now {
+  background: var(--coral);
+  height: 3px !important;
+  border-radius: 2px;
+  vertical-align: 3px !important;
+}
+
+/* ---- zaman ızgarası -------------------------------------------------------------------------------- */
+.tg-wrap {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: auto;
+  max-height: calc(100dvh - 218px);
+  min-height: 320px;
+  overscroll-behavior: contain;
+}
+.tg {
+  display: grid;
+  grid-template-columns: 54px repeat(var(--cols), minmax(var(--colw, 156px), 1fr));
+  width: 100%;
+  min-width: min-content;
+}
+.tg-corner,
+.tg-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.tg-corner {
+  left: 0;
+  z-index: 6;
+}
+.tg-head {
+  padding: 10px 10px 9px;
+  border-left: 1px solid var(--line-2);
+  min-width: 0;
+}
+.tg-head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tg-head small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tg-head.today strong {
+  color: var(--cobalt);
+}
+.tg-head.today::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--cobalt);
+}
+.tg-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--surface);
+  height: var(--h);
+}
+.tg-hour {
+  position: absolute;
+  right: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.tg-now-pill {
+  position: absolute;
+  right: 3px;
+  transform: translateY(-50%);
+  z-index: 3;
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  background: var(--coral-strong);
+  color: var(--on-coral);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tg-col {
+  position: relative;
+  height: var(--h);
+  border-left: 1px solid var(--line-2);
+  cursor: cell;
+  touch-action: pan-x pan-y;
+  background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-2) 1px, transparent 1px);
+  background-size: 100% 60px, 100% 30px;
+  user-select: none;
+}
+.tg-past {
+  position: absolute;
+  inset: 0 0 auto 0;
+  background: color-mix(in oklab, var(--surface-3) 62%, transparent);
+  pointer-events: none;
+}
+.tg-now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--coral);
+  z-index: 2;
+  pointer-events: none;
+}
+.tg-now::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.tg-ghost,
+.tg-sel {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  border-radius: var(--r-sm);
+  pointer-events: none;
+  padding: 2px 7px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--cobalt);
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+}
+.tg-ghost {
+  border: 1.5px dashed var(--cobalt-line);
+  background: color-mix(in oklab, var(--cobalt-soft) 70%, transparent);
+}
+.tg-sel {
+  border: 1.5px solid var(--cobalt);
+  background: var(--cobalt-soft);
+  z-index: 2;
+}
+.tg-item {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  z-index: 1;
+  display: block;
+  padding: 3px 7px 3px 8px;
+  border: 0;
+  border-left: 3px solid var(--ink-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-3);
+  color: var(--ink);
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.25;
+  overflow: hidden;
+  cursor: pointer;
+}
+.tg-item:hover {
+  filter: brightness(0.97);
+  z-index: 2;
+}
+.tg-item .t {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 650;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.tg-item .ttl {
+  display: block;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tg-item .who {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tg-item.mine {
+  background: var(--cobalt-soft);
+  border-left-color: var(--cobalt);
+}
+.tg-item.hidden {
+  background: repeating-linear-gradient(135deg, var(--surface-3) 0 6px, var(--surface-2) 6px 12px);
+  color: var(--ink-2);
+}
+.tg-item.closed {
+  background: repeating-linear-gradient(135deg, var(--amber-soft) 0 6px, transparent 6px 12px);
+  border-left-color: var(--amber);
+  color: var(--amber);
+  cursor: default;
+}
+.tg-item.ended {
+  opacity: 0.6;
+}
+.tg-item.ongoing::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-soft);
+}

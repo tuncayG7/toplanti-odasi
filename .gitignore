@@ -1,0 +1,27 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+coverage/
+
+# GİZLİ BİLGİ: asla commit edilmez
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Veritabanı yedekleri kullanıcı bilgisi ve parola özeti içerir: ASLA commit edilmez
+backups/
+*.dump
+*.sql.gz
+
+# Günlükler, geçici dosyalar
+*.log
+*.zip
+*.pid
+.DS_Store
+Thumbs.db
+
+# Editör
+.idea/
+.vscode/
+*.swp

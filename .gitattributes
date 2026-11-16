@@ -1,0 +1,5 @@
+# Satır sonları: bash betikleri Windows'ta CRLF'e dönerse çalışmaz. Her yerde LF.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.woff2 binary
