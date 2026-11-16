@@ -23,6 +23,7 @@ Bu proje birkaç kişinin birlikte geliştirdiği küçük bir kurum içi uygula
 - **Arayüz metinleri ve hata mesajları Türkçe.** Türkçe ekler sayıya/ünlüye bağlıdır; emin değilseniz ek kullanmayan bir cümle kurun ("14:30" gibi).
 - **Erişilebilirlik:** yeni bir ekran/pencere eklediyseniz `e2e/e2e_erisilebilirlik.py` (axe) kapsamına alın; 0 ihlal korunmalı.
 - **Veritabanı değişikliği = yeni migration dosyası** (`apps/api/migrations/00N_ad.sql`, bir sonraki numara). **Var olan migration'ı asla düzenlemeyin** (canlı sistemlerde uygulanmıştır).
+- **Betik (`scripts/*.sh`) değiştirdiyseniz** `cd scripts && shellcheck -x *.sh` çalıştırın. CI, yerel sürümünüzden daha sıkı olabilen shellcheck 0.9.0 kullanır; kasıtlı kalıplar `scripts/.shellcheckrc` içinde gerekçeleriyle belgelidir.
 - **Her uçta backend yetki kontrolü** yapılır; arayüzde bir düğmeyi gizlemek güvenlik değildir.
 - Yeni bir iş kuralı/mimari karar aldıysanız `docs/KARARLAR.md`'ye **KARAR-0NN** olarak ekleyin (neden, alternatifler, sınırlar).
 

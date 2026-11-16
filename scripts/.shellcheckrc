@@ -1,0 +1,14 @@
+# shellcheck yapılandırması (scripts/ altındaki tüm betikler için; CI ve editörler otomatik okur).
+# CI (Ubuntu 24.04) shellcheck 0.9.0 kullanır; yerel/yeni sürümlerden daha sıkıdır, bu yüzden kasıtlı kalıplar burada açıkça belgelenir.
+shell=bash
+external-sources=true
+
+# SC2002 (gereksiz cat): `cat dosya | pgrun ...` BİLEREK kullanılır. `docker compose exec -T` girdiyi aranamayan bir boru olarak alır;
+# yerel (direct) kipte de aynı davranışı sınamak için dosya yönlendirme (<) yerine boru kullanılır. "Düzeltmeyin": gerçek ortam yolunu sınamaz hâle getirir.
+disable=SC2002
+
+# SC2016 (tek tırnak içinde değişken): kabuk parçacıkları bilerek tek tırnaklıdır; $DBUSER/$DBNAME PostgreSQL'in çalıştığı yerde genişler.
+disable=SC2016
+
+# SC2015 (A && B || C): `cond && ok "..." || bad "..."` kalıbında ok/bad yalnızca printf'tir ve başarısız olamaz.
+disable=SC2015

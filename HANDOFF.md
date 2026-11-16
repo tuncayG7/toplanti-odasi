@@ -122,6 +122,7 @@ Aşama 1-6 yazıldı. Planlı kalan iş **Aşama 6'nın gerçek ortamda doğrula
 Kullanıcıyı kalıcı silme (KARAR-013: şimdilik yalnızca pasifleştirme; geçmişi olmayanlar için eklenebilir), Tekrarlayan rezervasyon (`series_id` hazır), e-posta bildirimi, yönetici adına rezervasyon, takvim entegrasyonları, kalıcı hız sınırı/oturum listesi, işlem kaydı saklama süresi.
 
 ## 9. Bilinen sınırlar / dikkat
+- **CI shellcheck 0.9.0 kullanır** (Ubuntu 24.04), yerel/yeni sürümler (0.11) daha gevşektir. Betik değiştirince `cd scripts && shellcheck -x *.sh`; kasıtlı kalıplar `scripts/.shellcheckrc`'de belgelidir (özellikle `cat dosya | pgrun`: docker stdin borusunu taklit eder, "düzeltmeyin"). Eski sürümle denemek için shellcheck 0.9.0 ikilisi GitHub releases'tan indirilebilir.
 - **E2E betikleri takvim gününe duyarlıydı** (düzeltildi, 14 Kasım): seed'in "yarından sonraki gün" rezervasyonu hafta görünümünde, yarın pazar ise bir sonraki haftaya düşüyordu; betikler artık o günün haftasını açar. Ayrıca `.row-main h3` seçicisi eskimişti (başlıklar `h2`) ve **sessizce boş liste basıyordu**; yeni sayfa eklerken betiklerdeki yazdırma satırlarının dolu çıktığını gözle kontrol edin.
 - Hız sınırlayıcı bellek içi, tek süreç. Oturum süresi sabit (7 gün), kayan değil. Hesap bazlı sınır, bir hesabı ≤15 dk kilitleyebilir (bilinçli ödünleşim).
 - Oda pasifleştirilince mevcut rezervasyonlar korunur (yeni alınmaz).

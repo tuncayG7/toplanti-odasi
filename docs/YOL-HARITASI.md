@@ -29,7 +29,8 @@ Doğrulama: 275 API testi (gerçek PostgreSQL), 55 web testi, 6 Playwright E2E s
 - `./scripts/update.sh` + geri alma (`APP_TAG=previous`).
 - nginx/Caddy + TLS ve `TRUST_PROXY=1` ile gerçek vekil (`deploy/` örnekleri).
 - Gerçek tablet/ekranla kiosk kurulumu (Fully Kiosk, iPad Guided Access; iiyama/Samsung Tizen). **Arayüz Chrome 111+ gerektirir**; daha eski gömülü tarayıcılar için "uyumluluk derlemesi" (Vite `build.target` düşürme) ayrı bir iştir.
-- GitHub Actions iş akışı (`.github/workflows/ci.yml`) ilk çalıştırmada düzeltme isteyebilir.
+- **GitHub Actions ilk çalıştırma (16 Kasım):** `test` (275 API + 55 web testi) ve `docker` (imaj derleme) **yeşil**. `shellcheck` kırmızıydı: CI'daki shellcheck 0.9.0, yerel 0.11.0'dan sıkı; kasıtlı kalıplar (`cat dosya | pgrun`, vb.) `scripts/.shellcheckrc` ile gerekçeleriyle muaf tutuldu (0.9.0 ve 0.11.0 ile yerelde doğrulandı; **GitHub'da yeşile döndüğü henüz görülmedi**).
+- GitHub, `actions/checkout@v4` ve `setup-node@v4` için "Node 20 kullanımdan kalkıyor" uyarısı veriyor (zararsız, GitHub zorla Node 24'te çalıştırıyor). Yeni ana sürümlere geçiş küçük bir iştir; sürümün var olduğunu doğrulayıp yapın.
 
 ## 💡 İsteğe bağlı iyileştirmeler (iyi ilk işler)
 - Başlangıç mesajları düz metin (`console.log`), diğer günlükler JSON: tek biçime getir.
